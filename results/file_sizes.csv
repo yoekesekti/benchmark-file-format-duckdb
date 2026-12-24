@@ -1,0 +1,5 @@
+format,file_size_bytes,file_size_mb
+CSV,27464783,26.192
+Parquet,2573640,2.454
+Avro,8911721,8.499
+ORC,4932184,4.704

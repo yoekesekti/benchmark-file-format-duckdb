@@ -1,0 +1,30 @@
+# Dependency untuk Ekperimen 1 — Benchmark Format Penyimpanan (DuckDB)
+
+# Engine utama benchmark. Ekstensi `avro` (bawaan DuckDB) dibundel di dalam
+# paket ini dan diunduh sekali saat pertama kali dijalankan (butuh internet).
+duckdb>=1.5.0
+
+# Penulisan & pembacaan file ORC.
+# DuckDB 1.5.5 TIDAK menyediakan ekstensi ORC (INSTALL orc -> HTTP 404),
+# sehingga ORC ditangani pyarrow.orc untuk I/O file-nya.
+# Query tetap dijalankan DuckDB.
+pyarrow>=14.0.0
+
+# Penulisan file Avro dengan kompresi SNAPPY.
+# Writer Avro milik DuckDB hanya menghasilkan avro.codec=null (tanpa kompresi),
+# yang membuat file Avro justru lebih besar dari CSV. fastavro dipakai agar
+# kompresi Avro seragam SNAPPY dengan Parquet dan ORC.
+# Pembacaan/pemrosesan Avro tetap 100% DuckDB (read_avro).
+fastavro>=1.9
+
+# Database timezone IANA untuk Windows.
+# pyarrow.orc membaca/menulis timestamp dengan merujuk zoneinfo.
+# Linux menyediakan /usr/share/zoneinfo bawaan; Windows tidak.
+# Tanpa paket ini, konversi dan benchmark ORC gagal dengan pesan
+# "Time zone file /usr/share/zoneinfo/GMT does not exist".
+tzdata>=2024.1
+
+# Dependency untuk Ekperimen 2 — Benchmark Polars.
+# Engine pemrosesan tunggal untuk Eksperimen 2 (input: file Parquet
+# hasil Eksperimen 1). Dependency Eksperimen 1 di atas tidak diubah.
+polars>=1.0
